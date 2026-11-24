@@ -102,12 +102,26 @@ nav{gap:12px;font-size:13px}
 .post .pb{padding:14px 16px}.post h3{margin:0 0 4px;color:var(--pri);font-size:17px}
 .post img{width:100%;max-height:260px;object-fit:cover;display:block;cursor:zoom-in}
 .post iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.post video{width:100%;display:block;background:#000;max-height:380px}.post audio{width:100%;display:block;padding:10px 12px;box-sizing:border-box}
+.playbox{padding:26px 16px;text-align:center;background:var(--bg);cursor:pointer;font-family:Arial,sans-serif;font-size:15px}.playbox small{color:var(--mut)}
+.pv{margin-top:8px}.pv img,.pv video{max-width:100%;max-height:260px;border-radius:8px;display:block;border:1px solid var(--bd)}.pv audio{width:100%}
+.pv iframe{width:100%;height:300px;border:1px solid var(--bd);border-radius:8px;display:block}
+.pv .fi{display:flex;gap:10px;align-items:center;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;font-family:Arial,sans-serif;font-size:13px}
+.pv .pvlab{font-size:12px;color:var(--mut);font-family:Arial,sans-serif;margin-bottom:4px}
+.pv .rm{margin-top:6px;background:none;border:1px solid var(--bd);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px;color:var(--err)}
+.pvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.pvgrid img,.pvgrid video{width:100%;height:105px;object-fit:cover}.pvgrid iframe{height:140px}.pvn{font-size:11px;color:var(--mut);font-family:Arial,sans-serif;word-break:break-all;margin-top:2px}
+.docitem{margin-top:12px;padding-top:10px;border-top:1px solid var(--bd)}.docitem .pv iframe{height:420px}
 .meta{font-size:12px;color:var(--mut);font-family:Arial,sans-serif;margin-bottom:6px}
 .badge{display:inline-block;background:var(--pri);color:var(--surf);border-radius:20px;padding:1px 9px;font-size:11px;font-family:Arial,sans-serif}
 .chatbox{height:360px;overflow-y:auto;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px}
 .msgb{background:var(--surf);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin-bottom:8px;max-width:85%;font-size:14px;word-wrap:break-word}
 .msgb.me{margin-left:auto;background:var(--pri);color:var(--surf)}.msgb i{font-size:11px;opacity:.7}
 .chatform{display:flex;gap:8px}
+.chatform .mic{background:var(--bd);color:var(--tx);padding:6px 12px;font-size:16px}.chatform .mic:disabled{opacity:.5;cursor:not-allowed}
+.recbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-family:Arial,sans-serif;font-size:14px}
+.recbar audio{flex:1;min-width:180px;height:36px}.recdot{width:10px;height:10px;border-radius:50%;background:#d93025;animation:recpulse 1s infinite}
+@keyframes recpulse{50%{opacity:.25}}.recbar .sp{flex:1}
+.msgb .playbox{padding:10px 14px;background:rgba(127,127,127,.12);border-radius:8px;margin-top:4px;font-size:14px}.msgb audio{display:block;width:100%;min-width:220px;margin-top:4px;height:36px}
 #navLogin{background:var(--pri);color:var(--surf);border:0;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px}
 .tabs{flex-wrap:wrap}
 </style>
@@ -208,11 +222,11 @@ nav{gap:12px;font-size:13px}
 <section class="page" id="announcements"><div class="wrap"><h2>Announcements &amp; News</h2><p class="lead">Latest notices and news from the school.</p><div class="bar"><span><select id="annFilter"><option value="all">All</option><option value="announcement">Announcements</option><option value="news">News</option></select></span><a class="btn sm" href="#dashboard">＋ New post</a></div><div id="list-announcements" class="grid"></div></div></section>
 <section class="page" id="events"><div class="wrap"><h2>Events</h2><p class="lead">Upcoming and past school events.</p><div class="bar"><span></span><a class="btn sm" href="#dashboard">＋ New post</a></div><div id="list-events" class="grid"></div></div></section>
 <section class="page" id="gallery"><div class="wrap"><h2>Photo Gallery</h2><p class="lead">Photos shared by students, teachers and parents.</p><div class="bar"><span></span><a class="btn sm" href="#dashboard">＋ New post</a></div><div id="list-gallery" class="grid"></div></div></section>
-<section class="page" id="videos"><div class="wrap"><h2>Videos</h2><p class="lead">Watch school videos and presentations.</p><div class="bar"><span></span><a class="btn sm" href="#dashboard">＋ New post</a></div><div id="list-videos" class="grid"></div></div></section>
-<section class="page" id="chat"><div class="wrap" style="max-width:760px"><h2>Community Chat</h2><p class="lead">Students, teachers and parents chat live here. Please log in to join.</p><div class="card"><div id="chatBox" class="chatbox"></div><form id="chatForm" class="chatform"><input id="chatIn" placeholder="Type a message…" autocomplete="off" maxlength="500"><button class="btn sm" type="submit">Send</button></form></div></div></section>
-<section class="page" id="classroom"><div class="wrap" style="max-width:760px"><h2>Virtual Classroom</h2><p class="lead">Join a live video lesson. Teachers can share their screen to give a presentation.</p><div class="card"><form id="clsForm" novalidate><div class="row"><div><label for="clsC">Class</label><select id="clsC"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div><div><label for="clsS">Subject</label><input id="clsS" placeholder="e.g. Mathematics" value="General"></div></div><button class="btn" type="submit">Join / Start Class</button><div id="clsMsg" class="msg"></div></form><p class="note">The class opens in a new tab on Jitsi Meet. Everyone who picks the same class and subject enters the same room. Teachers: click “Share screen” in the call to present slides.</p></div></div></section>
+<section class="page" id="videos"><div class="wrap"><h2>Videos</h2><p class="lead">Watch school videos and presentations, or listen to audio.</p><div class="bar"><span></span><a class="btn sm" href="#dashboard">＋ New post</a></div><div id="list-videos" class="grid"></div></div></section>
+<section class="page" id="chat"><div class="wrap" style="max-width:760px"><h2>Community Chat</h2><p class="lead">Students, teachers and parents chat live here. Please log in to join.</p><div class="card"><div id="chatBox" class="chatbox"></div><form id="chatForm" class="chatform"><input id="chatIn" placeholder="Type a message…" autocomplete="off" maxlength="500"><button class="btn sm mic" id="micBtn" type="button" title="Record a voice message" aria-label="Record a voice message">🎤</button><button class="btn sm" type="submit">Send</button></form><div id="recBar" class="recbar" role="group" aria-label="Voice message recorder"><span class="recdot" id="recDot"></span><b id="recTime">0:00 / 1:00</b><audio id="recAudio" controls preload="auto" style="display:none"></audio><span class="sp"></span><button class="btn sm" type="button" id="recStop">⏹ Stop</button><button class="btn sm" type="button" id="recSend" style="display:none">Send</button><button class="btn sm" type="button" id="recCancel" style="background:var(--bd);color:var(--tx)">Cancel</button></div><p class="note" id="recNote" style="margin-top:6px">Tip: tap 🎤 to record a voice message (up to 1 minute).</p></div></div></section>
+<section class="page" id="classroom"><div class="wrap" style="max-width:760px"><h2>Virtual Classroom</h2><p class="lead">Join live lessons on Google Meet. Teachers share the class link here and students tap Join.</p><div class="card" id="clsTeach" style="display:none;margin-bottom:14px"><h3 style="margin-top:0;color:var(--pri)">Start a class (teachers)</h3><form id="clsForm" novalidate><div class="row"><div><label for="clsC">Class</label><select id="clsC"><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></div><div><label for="clsS">Subject</label><input id="clsS" placeholder="e.g. Mathematics" value="General"></div></div><label for="clsU">Google Meet link</label><input id="clsU" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off"><div class="tools" style="margin-top:10px"><a class="btn sm" href="https://meet.new" target="_blank" rel="noopener" style="background:var(--bd);color:var(--tx)">1. Create a Meet ↗</a><button class="btn sm" type="submit">2. Share with class</button></div><div id="clsMsg" class="msg"></div></form><p class="note">Press “Create a Meet”, copy the meeting link from Google Meet, paste it above and share it. Join the call yourself from the same link. In Meet, use “Present now” to share your screen.</p></div><div class="card"><div class="bar"><span><select id="clsF"><option value="all">All classes</option><option>JSS1</option><option>JSS2</option><option>JSS3</option><option>SSS1</option><option>SSS2</option><option>SSS3</option></select></span><button class="btn sm" id="clsRef" type="button">Refresh</button></div><div id="clsList"></div><p class="note">Joining opens Google Meet in a new tab. Sign in with a Google account if Meet asks you to; the teacher may need to admit you.</p></div></div></section>
 <section class="page" id="dashboard"><div class="wrap"><div class="top"><div><h2 id="dName">Dashboard</h2><span class="badge" id="dRole"></span></div><button class="btn sm" id="dLogout" style="background:var(--bd);color:var(--tx)">Logout</button></div><p class="lead" id="dTip"></p><div id="stuInfo"></div><div class="grid quick" id="dLinks"></div>
-<div class="card" style="margin-top:22px;max-width:680px"><h3 style="margin-top:0;color:var(--pri)">Create a post</h3><form id="postForm" novalidate><div class="row"><div><label for="pType">Type</label><select id="pType"></select></div><div id="pDateRow" style="display:none"><label for="pDate">Event date</label><input id="pDate" type="date"></div></div><div><label for="pTitle">Title *</label><input id="pTitle" maxlength="200"></div><div><label for="pBody">Details</label><textarea id="pBody" rows="3"></textarea></div><div class="row"><div><label for="pImg">Image (optional)</label><input id="pImg" type="file" accept="image/*"></div><div><label for="pVid">Video link (YouTube or Google Drive)</label><input id="pVid" placeholder="https://…"></div></div><div id="pMsg" class="msg"></div><button class="btn" type="submit">Publish</button></form></div>
+<div class="card" style="margin-top:22px;max-width:680px"><h3 style="margin-top:0;color:var(--pri)">Create a post</h3><form id="postForm" novalidate><div class="row"><div><label for="pType">Type</label><select id="pType"></select></div><div id="pDateRow" style="display:none"><label for="pDate">Event date</label><input id="pDate" type="date"></div></div><div><label for="pTitle">Title *</label><input id="pTitle" maxlength="200"></div><div><label for="pBody">Details</label><textarea id="pBody" rows="3"></textarea></div><div><label for="pImg">Images (optional, choose up to 20 at once)</label><input id="pImg" type="file" accept="image/*" multiple><div id="pImgPv" class="pv"></div></div><div><label for="pMedia">Videos or audio files (optional, up to 10 files, 10 MB each)</label><input id="pMedia" type="file" accept="video/*,audio/*" multiple><div id="pMediaPv" class="pv"></div></div><div><label for="pVid">…or a video link (YouTube or Google Drive)</label><input id="pVid" placeholder="https://…"><div id="pVidPv" class="pv"></div></div><div id="pMsg" class="msg"></div><button class="btn" type="submit">Publish</button></form></div>
 <h3 style="color:var(--pri);margin-top:26px">My posts</h3><div id="list-mine" class="grid"></div></div></section>
 <footer><div class="wrap">
   <div class="grid">
@@ -420,7 +434,8 @@ function card(p){
  const can=PROF&&(PROF.role==="admin"||(ME&&p.authorId===ME.uid));
  let media="";
  if(p.imageData)media+=`<img src="${p.imageData}" alt="${esc(p.title)}">`;
- if(p.videoUrl){const e=ytEmbed(p.videoUrl);media+=e?`<iframe src="${e}" allowfullscreen loading="lazy"></iframe>`:`<div class="pb"><a href="${esc(p.videoUrl)}" target="_blank" rel="noopener">▶ Open video</a></div>`}
+ if(p.videoUrl){const e=ytEmbed(p.videoUrl);media+=e?`<iframe src="${e}" allowfullscreen loading="lazy"></iframe>`:/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(p.videoUrl)?`<video src="${esc(p.videoUrl)}" controls playsinline preload="metadata"></video>`:/\.(mp3|wav|m4a|aac|ogg)(\?.*)?$/i.test(p.videoUrl)?`<audio src="${esc(p.videoUrl)}" controls preload="metadata"></audio>`:`<div class="pb"><a href="${esc(p.videoUrl)}" target="_blank" rel="noopener">▶ Open video</a></div>`}
+ if(p.mediaId)media+=`<div class="playbox" data-play="${esc(p.mediaId)}" data-mime="${esc(p.mediaMime)}">${kindOf(p.mediaMime)==="audio"?"🎧 Tap to play audio":"▶ Tap to play video"}<br><small>${esc(p.mediaName||"")} · ${fmtSize(p.mediaSize||0)}</small></div>`
  return `<div class="post">${media}<div class="pb"><div class="meta"><span class="badge">${esc(p.type)}</span> ${esc(p.authorName)} (${esc(p.role)}) · ${esc((p.created||"").slice(0,10))}${p.eventDate?" · 📅 "+esc(p.eventDate):""}</div><h3>${esc(p.title)}</h3><div>${esc(p.body).replace(/\n/g,"<br>")}</div>${can?`<button class="del" data-delpost="${esc(p.id)}">Delete</button>`:""}</div></div>`}
 async function loadList(types,el,mine){
  const box=$(el);box.innerHTML='<p class="note">Loading…</p>';
@@ -428,60 +443,247 @@ async function loadList(types,el,mine){
   if(mine){const s=await T("posts").where("authorId","==",ME.uid).get();s.forEach(d=>all.push(d.data()))}
   else for(const t of types){const s=await T("posts").where("type","==",t).get();s.forEach(d=>all.push(d.data()))}
   all.sort((a,b)=>(b.created||"").localeCompare(a.created||""));
-  box.innerHTML=all.length?all.map(card).join(""):'<p class="note">Nothing posted yet.</p>';
+  let shown=0;const PAGE=12;
+  const draw=()=>{shown=Math.min(all.length,shown+PAGE);box.innerHTML=all.length?all.slice(0,shown).map(card).join("")+(shown<all.length?`<div style="grid-column:1/-1;text-align:center;margin:6px 0"><button class="btn sm" data-more="1">Show more (${all.length-shown} left)</button></div>`:""):'<p class="note">Nothing posted yet.</p>'};
+  draw();box.onclick=ev=>{if(ev.target.dataset&&ev.target.dataset.more){draw()}};
  }catch(x){box.innerHTML='<p class="note">Could not load: '+esc(x.message)+'</p>'}}
 document.addEventListener("click",async e=>{
  const id=e.target.dataset&&e.target.dataset.delpost;
- if(id){if(!confirm("Delete this post?"))return;try{await T("posts").doc(id).delete()}catch(x){alert("Delete failed.")}onPage(location.hash.slice(1)||"home")}
+ if(id){if(!confirm("Delete this post?"))return;try{const sn=await T("posts").doc(id).get(),pd=sn.exists?sn.data():null;if(pd&&pd.mediaChunks){for(let i=0;i<pd.mediaChunks;i++){try{await T("mediaChunks").doc(id+"_"+i).delete()}catch(z){}}}await T("posts").doc(id).delete()}catch(x){alert("Delete failed.")}onPage(location.hash.slice(1)||"home")}
  if(e.target.matches(".post img")){const w=window.open();if(w){w.document.write('<img src="'+e.target.src+'" style="max-width:100%">')}}
 });
 $("annFilter").onchange=()=>onPage("announcements");
 
+
+/* ===== FILE PREVIEW + VIDEO/AUDIO UPLOAD ===== */
+const MAXMEDIA=10*1024*1024,CHUNK=600*1024;
+const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const kindOf=m=>/^image\//.test(m||"")?"image":/^video\//.test(m||"")?"video":/^audio\//.test(m||"")?"audio":m==="application/pdf"?"pdf":"file";
+const EXT_MIME={mp3:"audio/mpeg",m4a:"audio/mp4",wav:"audio/wav",aac:"audio/aac",ogg:"audio/ogg",mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/mp4",pdf:"application/pdf"};
+const mimeOf=f=>f.type||EXT_MIME[(f.name.split(".").pop()||"").toLowerCase()]||"";
+function previewHTML(url,mime,name,size){
+ const k=kindOf(mime),n=esc(name||"file");
+ if(k==="image")return `<img src="${url}" alt="${n}">`;
+ if(k==="video")return `<video src="${url}" controls playsinline preload="metadata"></video>`;
+ if(k==="audio")return `<audio src="${url}" controls preload="metadata"></audio>`;
+ if(k==="pdf")return `<iframe src="${url}" title="${n}"></iframe>`;
+ return `<div class="fi"><span style="font-size:26px">📄</span><div><b>${n}</b><br>${fmtSize(size||0)}</div></div>`}
+/* shows the chosen file(s) (pictures, videos, audio, PDF) before upload; works for one file or many */
+function bindPreview(inp,box,max,maxCount){
+ let urls=[];
+ const clear=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[];box.innerHTML=""};
+ inp._clear=clear;
+ inp.addEventListener("change",()=>{
+  clear();let fs=[...inp.files];if(!fs.length)return;const notes=[],n0=fs.length;
+  if(max){const ok=fs.filter(f=>f.size<=max);if(ok.length<fs.length)notes.push((fs.length-ok.length)+" file(s) skipped because they are over "+fmtSize(max)+". For larger files use a link (YouTube or Google Drive).");fs=ok}
+  if(maxCount&&fs.length>maxCount){notes.push("Only the first "+maxCount+" files were kept.");fs=fs.slice(0,maxCount)}
+  if(fs.length!==n0){const dt=new DataTransfer();fs.forEach(f=>dt.items.add(f));inp.files=dt.files}
+  let h=notes.map(t=>`<div class="fi" style="color:var(--err);margin-bottom:6px">${esc(t)}</div>`).join("");
+  if(!fs.length){box.innerHTML=h;return}
+  const multi=fs.length>1;
+  h+=`<div class="pvlab">${multi?fs.length+" files selected":"Preview: "+esc(fs[0].name)+" ("+fmtSize(fs[0].size)+")"}</div><div class="${multi?"pvgrid":""}">`+
+   fs.map(f=>{const u=URL.createObjectURL(f);urls.push(u);return `<div class="pvi">${previewHTML(u,mimeOf(f),f.name,f.size)}${multi?`<div class="pvn">${esc(f.name)} · ${fmtSize(f.size)}</div>`:""}</div>`}).join("")+
+   `</div><button type="button" class="rm">✕ Remove${multi?" all":""}</button>`;
+  box.innerHTML=h;box.querySelector(".rm").onclick=()=>{inp.value="";clear()};
+ })}
+/* shows a pasted link as a real player or picture instead of plain text */
+function bindLink(inp,box){
+ inp._clear=()=>{box.innerHTML=""};
+ inp.addEventListener("input",()=>{
+  const u=inp.value.trim();box.innerHTML="";if(!/^https?:\/\//i.test(u))return;
+  const e=ytEmbed(u),q=esc(u);
+  if(e)box.innerHTML=`<div class="pvlab">Preview</div><iframe src="${e}" allowfullscreen></iframe>`;
+  else if(/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(u))box.innerHTML=`<div class="pvlab">Preview</div><video src="${q}" controls playsinline></video>`;
+  else if(/\.(mp3|wav|m4a|aac|ogg)(\?.*)?$/i.test(u))box.innerHTML=`<div class="pvlab">Preview</div><audio src="${q}" controls></audio>`;
+  else if(/\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(u))box.innerHTML=`<div class="pvlab">Preview</div><img src="${q}" alt="">`;
+ })}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function uploadMedia(f,id,say){
+ const n=Math.ceil(f.size/CHUNK);
+ for(let i=0;i<n;i++){
+  say("Uploading "+f.name+"… "+Math.round(i/n*100)+"%");
+  await T("mediaChunks").doc(id+"_"+i).set({postId:id,n:i,data:await b64(f.slice(i*CHUNK,(i+1)*CHUNK)),authorId:ME.uid});
+ }
+ return n}
+async function dropMedia(id,n){for(let i=0;i<n;i++){try{await T("mediaChunks").doc(id+"_"+i).delete()}catch(x){}}}
+async function loadMedia(id,mime){
+ const s=await T("mediaChunks").where("postId","==",id).get();
+ if(s.empty)throw new Error("missing");
+ const parts=s.docs.map(d=>d.data()).sort((a,b)=>a.n-b.n).map(c=>{const bin=atob(c.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u});
+ return URL.createObjectURL(new Blob(parts,{type:mime}))}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest&&e.target.closest("[data-play]");if(!b||b.dataset.busy)return;
+ b.dataset.busy="1";const old=b.innerHTML;b.textContent="Loading…";
+ try{const u=await loadMedia(b.dataset.play,b.dataset.mime);
+  const el=document.createElement(kindOf(b.dataset.mime)==="audio"?"audio":"video");el.src=u;el.controls=true;el.autoplay=true;el.setAttribute("playsinline","");b.replaceWith(el)}
+ catch(x){b.innerHTML=old;delete b.dataset.busy;alert("Could not load this file. Please try again.")}});
+function dataToBlobUrl(d,mime){try{const bin=atob(d.split(",")[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u],{type:mime||"application/octet-stream"}))}catch(x){return d}}
+function docCard(d,admin,st){
+ const t=esc(d.title);let pv="",dl="";
+ if(d.data){const u=dataToBlobUrl(d.data,d.mime);pv=previewHTML(u,d.mime,d.fileName,d.size);dl=`<a href="${u}" download="${esc(d.fileName||"file")}">⬇ Download ${esc(d.fileName||"")}</a>`}
+ else if(d.url){const e=ytEmbed(d.url);pv=e?`<iframe src="${e}" allowfullscreen></iframe>`:/\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(d.url)?`<img src="${esc(d.url)}" alt="${t}">`:"";dl=`<a href="${esc(d.url)}" target="_blank" rel="noopener">Open link ↗</a>`}
+ return `<div class="docitem"><b>📄 ${t}</b><div class="pv">${pv}</div><div class="meta" style="margin-top:6px">${dl}${admin?` <button class="del" data-did="${esc(d.id)}" data-st="${st}">Delete</button>`:""}</div></div>`}
 function readImg(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
 function renderDash(){
  if(!PROF)return;loadStudentInfo();
  $("dName").textContent="Welcome, "+PROF.name;$("dRole").textContent=PROF.role.toUpperCase();
- const tips={student:"Join your class, read announcements, chat with classmates and share photos or videos.",teacher:"Post announcements, news and events, start a live class and share your screen to present.",parent:"Stay up to date with school news, events and chat with the school community.",admin:"You can post and delete any content."};
+ const tips={student:"Join your class, read announcements, chat with classmates and share photos or videos.",teacher:"Post announcements, news and events, share a Google Meet link so your class can join live.",parent:"Stay up to date with school news, events and chat with the school community.",admin:"You can post and delete any content."};
  $("dTip").textContent=tips[PROF.role]||"";
  const L=[["announcements","📢","Announcements","News &amp; notices"],["events","📅","Events","School calendar"],["gallery","🖼️","Gallery","Photos"],["videos","🎬","Videos","Watch &amp; share"],["chat","💬","Community Chat","Talk live"],["classroom","🎓","Virtual Classroom","Live lessons"]];
  $("dLinks").innerHTML=L.filter(x=>!(PROF.studentStatus==="past"&&x[0]==="classroom")).map(x=>`<a href="#${x[0]}"><div class="card"><div class="ic">${x[1]}</div><h3>${x[2]}</h3>${x[3]}</div></a>`).join("");
  const staff=PROF.role==="teacher"||PROF.role==="admin";
- const types=staff?[["announcement","Announcement"],["news","News"],["event","Event"],["gallery","Gallery photo"],["video","Video"]]:[["gallery","Gallery photo"],["video","Video"]];
+ const types=staff?[["announcement","Announcement"],["news","News"],["event","Event"],["gallery","Gallery photo"],["video","Video / Audio"]]:[["gallery","Gallery photo"],["video","Video / Audio"]];
  $("pType").innerHTML=types.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("");
  $("pDateRow").style.display="none";loadList([],"list-mine",true);
 }
 $("pType").onchange=()=>{$("pDateRow").style.display=$("pType").value==="event"?"block":"none"};
+bindPreview($("pImg"),$("pImgPv"),null,20);bindPreview($("pMedia"),$("pMediaPv"),MAXMEDIA,10);bindLink($("pVid"),$("pVidPv"));
 $("postForm").addEventListener("submit",async e=>{
- e.preventDefault();const m=$("pMsg");if(!ME||!PROF)return;
- const title=$("pTitle").value.trim(),f=$("pImg").files[0],vid=$("pVid").value.trim(),type=$("pType").value;
- if(!title){m.className="msg err";m.textContent="Please enter a title.";return}
- if((type==="gallery"&&!f)||(type==="video"&&!vid)){m.className="msg err";m.textContent=type==="gallery"?"Please choose an image.":"Please paste a video link.";return}
- try{
-  const img=f?await readImg(f):"";
-  const p={id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,title,body:$("pBody").value.trim(),imageData:img,videoUrl:vid,eventDate:type==="event"?$("pDate").value:"",authorId:ME.uid,authorName:PROF.name,role:PROF.role,created:new Date().toISOString()};
-  await T("posts").doc(p.id).set(p);
-  m.className="msg ok";m.textContent="Published!";e.target.reset();$("pDateRow").style.display="none";loadList([],"list-mine",true);
- }catch(x){m.className="msg err";m.textContent="Could not publish: "+(x.code==="permission-denied"?"you are not allowed to post this type.":x.message)}
+ e.preventDefault();const m=$("pMsg"),btn=e.target.querySelector("button[type=submit]");if(!ME||!PROF)return;
+ const say=(t,ok)=>{m.className="msg "+(ok===true?"ok":ok===false?"err":"");m.textContent=t};
+ const title=$("pTitle").value.trim(),imgs=[...$("pImg").files],meds=[...$("pMedia").files],vid=$("pVid").value.trim(),type=$("pType").value;
+ if(!title){say("Please enter a title.",false);return}
+ if(type==="gallery"&&!imgs.length){say("Please choose at least one image.",false);return}
+ if(type==="video"&&!vid&&!meds.length){say("Please choose a video or audio file, or paste a link.",false);return}
+ for(const f of meds){
+  if(!/^(video|audio)\//.test(mimeOf(f))){say(f.name+" is not a video or audio file (for example MP4 or MP3).",false);return}
+  if(f.size>MAXMEDIA){say(f.name+" is "+fmtSize(f.size)+". The limit is 10 MB per file. For longer videos upload to YouTube and paste the link.",false);return}}
+ /* one file = one post (as before); several files = one post per file, numbered */
+ const jobs=[];
+ if(imgs.length<=1&&meds.length<=1)jobs.push({img:imgs[0],med:meds[0],vid});
+ else{imgs.forEach(f=>jobs.push({img:f}));meds.forEach(f=>jobs.push({med:f}));if(vid)jobs.push({vid})}
+ btn.disabled=true;let done=0;
+ for(let k=0;k<jobs.length;k++){
+  const jb=jobs[k],id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),pre=jobs.length>1?"("+(k+1)+"/"+jobs.length+") ":"";
+  try{
+   say(pre+"Publishing…");
+   const img=jb.img?await readImg(jb.img):"";
+   const p={id,type,title:jobs.length>1?title+" ("+(k+1)+")":title,body:$("pBody").value.trim(),imageData:img,videoUrl:jb.vid||"",eventDate:type==="event"?$("pDate").value:"",authorId:ME.uid,authorName:PROF.name,role:PROF.role,created:new Date(Date.now()+k).toISOString()};
+   if(jb.med){const n=await uploadMedia(jb.med,id,t=>say(pre+t));p.mediaId=id;p.mediaMime=mimeOf(jb.med);p.mediaName=jb.med.name;p.mediaSize=jb.med.size;p.mediaChunks=n}
+   try{await T("posts").doc(id).set(p)}catch(x){if(jb.med)await dropMedia(id,Math.ceil(jb.med.size/CHUNK));throw x}
+   done++;
+  }catch(x){
+   say("Published "+done+" of "+jobs.length+". Stopped at "+(jb.img||jb.med||{}).name+": "+(x.code==="permission-denied"?"you are not allowed to post this type (or the database rules need updating).":x.message),false);
+   btn.disabled=false;loadList([],"list-mine",true);return}
+ }
+ say(done>1?"Published all "+done+" posts!":"Published!",true);e.target.reset();["pImg","pMedia","pVid"].forEach(k=>$(k)._clear());$("pDateRow").style.display="none";loadList([],"list-mine",true);btn.disabled=false;
 });
 
-function stopChat(){if(unsubChat){unsubChat();unsubChat=null}}
+function stopChat(){if(unsubChat){unsubChat();unsubChat=null}recAbort()}
+let chatDocs=[],chatDirty=false;
+const chatPlaying=()=>[...$("chatBox").querySelectorAll("audio")].some(a=>!a.paused&&!a.ended);
+const fmtT=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+function chatMsgHTML(d){
+ const m=d.data(),mine=ME&&m.uid===ME.uid;
+ const body=m.audioId&&/^audio\/[a-z0-9.+-]+$/i.test(m.audioMime||"")
+  ?`<div class="playbox" data-play="${esc(m.audioId)}" data-mime="${esc(m.audioMime)}">🎤 Tap to play voice message${m.audioSecs?" · "+fmtT(Math.round(m.audioSecs)):""}</div>`
+  :`<div>${esc(m.text)}</div>`;
+ return `<div class="msgb ${mine?"me":""}"><b>${esc(m.name)}</b> <i>${esc(m.role)}</i>${body}</div>`}
+function renderChat(){const box=$("chatBox");chatDirty=false;
+ box.innerHTML=chatDocs.map(chatMsgHTML).join("")||'<p class="note">No messages yet. Say hello!</p>';box.scrollTop=box.scrollHeight}
 function startChat(){
  stopChat();const box=$("chatBox");
- if(!PROF){box.innerHTML='<p class="note">Please log in to read and send messages.</p>';$("chatIn").disabled=true;return}
- $("chatIn").disabled=false;
+ if(!PROF){box.innerHTML='<p class="note">Please log in to read and send messages.</p>';$("chatIn").disabled=true;$("micBtn").disabled=true;return}
+ $("chatIn").disabled=false;$("micBtn").disabled=false;
  unsubChat=fdb.collection("chat").orderBy("created").limitToLast(100).onSnapshot(s=>{
-  box.innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msgb ${ME&&m.uid===ME.uid?"me":""}"><b>${esc(m.name)}</b> <i>${esc(m.role)}</i><div>${esc(m.text)}</div></div>`}).join("")||'<p class="note">No messages yet. Say hello!</p>';
-  box.scrollTop=box.scrollHeight},x=>{box.innerHTML='<p class="note">Chat error: '+esc(x.message)+'</p>'});
+  chatDocs=s.docs;
+  if(chatPlaying()){chatDirty=true;return}   // do not interrupt a voice message that is playing
+  renderChat()},x=>{box.innerHTML='<p class="note">Chat error: '+esc(x.message)+'</p>'});
 }
+["pause","ended"].forEach(ev=>$("chatBox").addEventListener(ev,()=>{if(chatDirty&&!chatPlaying())renderChat()},true));
 $("chatForm").addEventListener("submit",async e=>{
  e.preventDefault();const t=$("chatIn").value.trim();if(!t||!ME||!PROF)return;$("chatIn").value="";
  try{await T("chat").add({uid:ME.uid,name:PROF.name,role:PROF.role,text:t.slice(0,500),created:new Date().toISOString()})}catch(x){alert("Message not sent.")}
 });
-$("clsForm").addEventListener("submit",e=>{
- e.preventDefault();if(!PROF){openAuth("in");return}
- const room="BISS-Makeni-"+$("clsC").value+"-"+($("clsS").value.replace(/[^a-z0-9]/gi,"")||"General");
- window.open("https://meet.jit.si/"+room,"_blank","noopener");
- $("clsMsg").className="msg ok";$("clsMsg").textContent="Opening room "+room+"…";
+
+/* ---------- Voice messages (record, preview, send) ---------- */
+const VMAX=60,VBITS=24000;
+let rec=null,recChunks=[],recStream=null,recTimer=null,recStartAt=0,recBlob=null,recMime="",recSecs=0,recCancelled=false,recUrl=null;
+function recUI(state){ // idle | rec | review
+ const idle=state==="idle";
+ $("recBar").style.display=idle?"none":"flex";$("chatForm").style.display=idle?"flex":"none";
+ $("recNote").style.display=idle?"block":"none";
+ $("recDot").style.display=state==="rec"?"inline-block":"none";
+ $("recStop").style.display=state==="rec"?"inline-block":"none";
+ $("recAudio").style.display=state==="review"?"block":"none";
+ $("recSend").style.display=state==="review"?"inline-block":"none";
+ $("recSend").disabled=false;$("recCancel").textContent=state==="review"?"Discard":"Cancel";
+ if(state==="rec")$("recTime").style.display="inline";else if(state==="review")$("recTime").style.display="none"}
+function recClean(){
+ clearInterval(recTimer);recTimer=null;
+ if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null}
+ if(recUrl){URL.revokeObjectURL(recUrl);recUrl=null}
+ $("recAudio").removeAttribute("src");recBlob=null;recChunks=[]}
+function recAbort(){ // cancel / leave page / log out
+ if(rec&&rec.state!=="inactive"){recCancelled=true;try{rec.stop()}catch(x){}}
+ recClean();rec=null;recUI("idle")}
+async function recBegin(){
+ if(!ME||!PROF){openAuth("in");return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){alert("Voice recording is not supported on this browser. Please try Chrome, Firefox, Edge or Safari (iOS 14.3+).");return}
+ try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}
+ catch(x){alert("The microphone is blocked. Please allow microphone access for this website in your browser settings, then try again.");return}
+ const mt=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+ try{rec=new MediaRecorder(recStream,mt?{mimeType:mt,audioBitsPerSecond:VBITS}:{audioBitsPerSecond:VBITS})}
+ catch(x){try{rec=new MediaRecorder(recStream)}catch(y){recClean();alert("Could not start recording on this device.");return}}
+ const my=rec;recChunks=[];recCancelled=false;
+ my.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
+ my.onstop=()=>{
+  clearInterval(recTimer);recTimer=null;
+  if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null}
+  if(recCancelled||my!==rec){return}
+  const type=my.mimeType||mt||"audio/webm";
+  recMime=type.split(";")[0];recSecs=Math.min(VMAX,Math.max(1,Math.round((Date.now()-recStartAt)/1000)));
+  recBlob=new Blob(recChunks,{type});
+  if(recBlob.size<800){recClean();recUI("idle");alert("Nothing was recorded. Please try again.");return}
+  recUrl=URL.createObjectURL(recBlob);$("recAudio").src=recUrl;recUI("review")};
+ my.start();recStartAt=Date.now();$("recTime").textContent="0:00 / "+fmtT(VMAX);recUI("rec");
+ recTimer=setInterval(()=>{const sec=Math.floor((Date.now()-recStartAt)/1000);$("recTime").textContent=fmtT(Math.min(sec,VMAX))+" / "+fmtT(VMAX);if(sec>=VMAX&&my.state!=="inactive")my.stop()},250)}
+$("micBtn").addEventListener("click",recBegin);
+$("recStop").addEventListener("click",()=>{if(rec&&rec.state!=="inactive")rec.stop()});
+$("recCancel").addEventListener("click",recAbort);
+$("recSend").addEventListener("click",async()=>{
+ if(!recBlob||!ME||!PROF)return;
+ const btn=$("recSend");btn.disabled=true;btn.textContent="Sending…";
+ const ref=T("chat").doc(),vid="vm_"+ref.id;let saved=false;
+ try{
+  const data=await b64(recBlob);
+  if(data.length>800000)throw new Error("big");
+  await T("mediaChunks").doc(vid+"_0").set({postId:vid,n:0,data,authorId:ME.uid});saved=true;
+  await ref.set({uid:ME.uid,name:PROF.name,role:PROF.role,text:"🎤 Voice message",audioId:vid,audioMime:recMime,audioSecs:recSecs,created:new Date().toISOString()});
+  recAbort();
+ }catch(x){
+  if(saved){try{await T("mediaChunks").doc(vid+"_0").delete()}catch(z){}}
+  alert(x.message==="big"?"That recording is too large. Please record a shorter message.":"Voice message not sent. Please check your connection (and that the latest Firestore rules are published) and try again.");
+ }
+ btn.disabled=false;btn.textContent="Send"});
+/* ---------- Virtual classroom (Google Meet links) ---------- */
+const MEETRE=/^https:\/\/meet\.google\.com\/[a-z0-9_-]+(\?[^\s]*)?$/i;
+const isTeacher=()=>!!PROF&&(PROF.role==="teacher"||PROF.role==="admin");
+async function startClass(){
+ $("clsTeach").style.display=isTeacher()?"block":"none";
+ const box=$("clsList");
+ if(!PROF){box.innerHTML='<p class="note">Please log in to see and join live classes.</p>';return}
+ box.innerHTML='<p class="note">Loading…</p>';
+ try{
+  const s=await T("meets").orderBy("created","desc").limit(40).get(),f=$("clsF").value;
+  const rows=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>(f==="all"||m.cls===f)&&MEETRE.test(m.url||""));
+  box.innerHTML=rows.length?rows.map(m=>`<div class="docitem"><b>🎓 ${esc(m.cls)} · ${esc(m.subject)}</b><div class="meta">${esc(m.name)} · ${esc(new Date(m.created).toLocaleString())}</div><a class="btn sm" href="${esc(m.url)}" target="_blank" rel="noopener">Join Google Meet ↗</a>${PROF&&(m.uid===ME.uid||PROF.role==="admin")?` <button class="del" data-mdel="${esc(m.id)}">Remove</button>`:""}</div>`).join(""):'<p class="note">No classes have been shared yet.</p>';
+ }catch(x){box.innerHTML='<p class="note">Could not load classes: '+esc(x.message)+'</p>'}
+}
+$("clsF").addEventListener("change",startClass);$("clsRef").addEventListener("click",startClass);
+document.addEventListener("click",async e=>{
+ const b=e.target.closest&&e.target.closest("[data-mdel]");if(!b)return;
+ if(!confirm("Remove this class link?"))return;
+ try{await T("meets").doc(b.dataset.mdel).delete();startClass()}catch(x){alert("Could not remove it.")}});
+$("clsForm").addEventListener("submit",async e=>{
+ e.preventDefault();const m=$("clsMsg");
+ if(!PROF){openAuth("in");return}
+ if(!isTeacher()){m.className="msg err";m.textContent="Only teachers can share a class.";return}
+ const url=$("clsU").value.trim(),sub=($("clsS").value.trim()||"General").slice(0,80);
+ if(!MEETRE.test(url)){m.className="msg err";m.textContent="Please paste a valid Google Meet link, like https://meet.google.com/abc-defg-hij";return}
+ try{await T("meets").add({uid:ME.uid,name:PROF.name,cls:$("clsC").value,subject:sub,url,created:new Date().toISOString()});
+  m.className="msg ok";m.textContent="Shared! Students can now join from this page. Open the link yourself to start the call.";$("clsU").value="";startClass()}
+ catch(x){m.className="msg err";m.textContent=x.code==="permission-denied"?"Not allowed. Make sure the latest Firestore rules are published.":"Could not share: "+x.message}
 });
 function onPage(h){
  if(h!=="chat")stopChat();
@@ -491,6 +693,7 @@ function onPage(h){
  else if(h==="gallery")loadList(["gallery"],"list-gallery");
  else if(h==="videos")loadList(["video"],"list-videos");
  else if(h==="chat")startChat();
+ else if(h==="classroom")startClass();
  else if(h==="dashboard")renderDash();
 }
 route();
@@ -569,7 +772,7 @@ function drawRoster(st){
 async function loadDocs(st){
  const el=$("dl_"+st);
  try{const s=await T(st==="current"?"docsCurrent":"docsPast").get();const a=s.docs.map(d=>d.data()).sort((x,y)=>(y.created||"").localeCompare(x.created||""));
-  el.innerHTML=a.length?a.map(d=>`<div class="meta" style="margin-top:8px">📄 <b>${esc(d.title)}</b> · ${esc(d.fileName||"link")} <button class="del" data-did="${esc(d.id)}" data-st="${st}">Delete</button></div>`).join(""):'<p class="note">No documents yet.</p>'}
+  el.innerHTML=a.length?a.map(d=>docCard(d,true,st)).join(""):'<p class="note">No documents yet.</p>'}
  catch(x){el.innerHTML='<p class="note">Could not load documents.</p>'}
 }
 function buildStudentTab(st){
@@ -579,9 +782,10 @@ function buildStudentTab(st){
  const h=t=>`<h3 style="margin-top:0;color:var(--pri)">${t}</h3>`;
  box.innerHTML=`<div class="card" style="margin-bottom:12px">${h("Upload "+L+" students (CSV file)")}<p class="note">First row = header: <b>admissionNo,name,class,dob,parentPhone,year</b>. Date of birth as YYYY-MM-DD (optional). Students register with their admission number and full name (and date of birth if you include it).</p><div class="tools"><input type="file" id="csv_${st}" accept=".csv,text/csv" style="width:auto"><button class="btn sm" id="csvGo_${st}">Upload list</button><button class="btn sm" id="csvTpl_${st}" style="background:var(--bd);color:var(--tx)">Download template</button></div><div class="msg" id="csvMsg_${st}"></div></div>
  <div class="card" style="margin-bottom:12px">${h("Add one student")}<div class="row"><input id="n_${st}_id" placeholder="Admission no *"><input id="n_${st}_nm" placeholder="Full name *"><input id="n_${st}_cl" placeholder="Class (e.g. JSS2)"><input id="n_${st}_dob" type="date" title="Date of birth"><input id="n_${st}_ph" placeholder="Parent phone"><input id="n_${st}_yr" placeholder="${st==="past"?"Graduation year":"Academic year"}"></div><button class="btn sm" id="add_${st}" style="margin-top:10px">Add student</button><div class="msg" id="addMsg_${st}"></div></div>
- <div class="card" style="margin-bottom:12px">${h("Documents for "+L.toLowerCase()+" students")}<p class="note">Only verified ${L.toLowerCase()} students can open these. Upload a file up to 650 KB, or paste a Google Drive link.</p><div class="row"><input id="dt_${st}" placeholder="Document title *"><input id="df_${st}" type="file"><input id="du_${st}" placeholder="…or link (https://…)"></div><button class="btn sm" id="dgo_${st}" style="margin-top:10px">Upload document</button><div class="msg" id="dm_${st}"></div><div id="dl_${st}"></div></div>
+ <div class="card" style="margin-bottom:12px">${h("Documents for "+L.toLowerCase()+" students")}<p class="note">Only verified ${L.toLowerCase()} students can open these. Upload a file up to 650 KB, or paste a Google Drive link.</p><div class="row"><input id="dt_${st}" placeholder="Document title *"><input id="df_${st}" type="file"><input id="du_${st}" placeholder="…or link (https://…)"></div><div id="dp_${st}" class="pv"></div><div id="dq_${st}" class="pv"></div><button class="btn sm" id="dgo_${st}" style="margin-top:10px">Upload document</button><div class="msg" id="dm_${st}"></div><div id="dl_${st}"></div></div>
  <input id="sq_${st}" placeholder="Search ${L.toLowerCase()} students…" style="margin-bottom:10px"><div class="note" id="sc_${st}"></div><div class="tw"><table><thead><tr><th>#</th><th>Admission no</th><th>Name</th><th>Class</th><th>DOB</th><th>Year</th><th>Parent phone</th><th>Account</th><th></th></tr></thead><tbody id="st_${st}"></tbody></table></div>`;
  $("sq_"+st).oninput=()=>drawRoster(st);
+ bindPreview($("df_"+st),$("dp_"+st),650000);bindLink($("du_"+st),$("dq_"+st));
  $("csvTpl_"+st).onclick=()=>{const t="admissionNo,name,class,dob,parentPhone,year\nBISS001,Aminata Kamara,JSS2,2012-05-14,076000000,"+(st==="past"?"2022":"2026")+"\n";const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download=st+"-students-template.csv";a.click()};
  $("csvGo_"+st).onclick=async()=>{
   const f=$("csv_"+st).files[0];if(!f){say("csvMsg_"+st,false,"Choose a CSV file first.");return}
@@ -608,7 +812,7 @@ function buildStudentTab(st){
    const data=f?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)}):"";
    const d={id:"d"+Date.now().toString(36),title:t,fileName:f?f.name:"",mime:f?f.type:"",size:f?f.size:0,data,url:f?"":u,created:new Date().toISOString()};
    await T(st==="current"?"docsCurrent":"docsPast").doc(d.id).set(d);
-   say("dm_"+st,true,"Document uploaded.");$("dt_"+st).value="";$("df_"+st).value="";$("du_"+st).value="";loadDocs(st);
+   say("dm_"+st,true,"Document uploaded.");$("dt_"+st).value="";$("df_"+st).value="";$("du_"+st).value="";$("df_"+st)._clear();$("du_"+st)._clear();loadDocs(st);
   }catch(x){say("dm_"+st,false,"Upload failed: "+x.message)}
  };
  box.addEventListener("click",async e=>{
@@ -623,7 +827,7 @@ async function loadStudentInfo(){
  const r=PROF.roster||{},past=PROF.studentStatus==="past";
  el.innerHTML=`<div class="card" style="margin-bottom:20px"><h3 style="margin-top:0;color:var(--pri)">My student record</h3><p><span class="badge">${past?"Past student (alumni)":"Current student"}</span> ✓ verified by the school</p><div class="row"><div><b>Name</b><br>${esc(r.name)}</div><div><b>Admission no</b><br>${esc(r.id)}</div><div><b>Class</b><br>${esc(r.cls||"—")}</div><div><b>${past?"Graduation year":"Academic year"}</b><br>${esc(r.year||"—")}</div></div></div><div id="stuDocs"></div>`;
  try{const s=await T(past?"docsPast":"docsCurrent").get();const a=s.docs.map(d=>d.data()).sort((x,y)=>(y.created||"").localeCompare(x.created||""));
-  $("stuDocs").innerHTML='<div class="card" style="margin-bottom:20px"><h3 style="margin-top:0;color:var(--pri)">School documents</h3>'+(a.length?a.map(d=>`<p>📄 <a href="${d.data||esc(d.url)}" ${d.data?`download="${esc(d.fileName)}"`:'target="_blank" rel="noopener"'}>${esc(d.title)}</a></p>`).join(""):'<p class="note">No documents yet.</p>')+'</div>'}catch(x){}
+  $("stuDocs").innerHTML='<div class="card" style="margin-bottom:20px"><h3 style="margin-top:0;color:var(--pri)">School documents</h3>'+(a.length?a.map(d=>docCard(d)).join(""):'<p class="note">No documents yet.</p>')+'</div>'}catch(x){}
 }
 </script>
 </body>
